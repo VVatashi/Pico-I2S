@@ -50,8 +50,10 @@ target_sources(pico_i2s PRIVATE
     ${CMAKE_CURRENT_LIST_DIR}/src/main.cpp
     ${CMAKE_CURRENT_LIST_DIR}/src/buffer_queue.cpp
     ${CMAKE_CURRENT_LIST_DIR}/src/dma_reader.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/src/dma_writer.cpp
     ${CMAKE_CURRENT_LIST_DIR}/src/i2s_master_clock.cpp
     ${CMAKE_CURRENT_LIST_DIR}/src/i2s_master_input.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/src/i2s_master_output.cpp
 )
 
 # Add the standard library to the build

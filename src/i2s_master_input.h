@@ -16,7 +16,7 @@ private:
     I2SMasterInput(const I2SMasterInput &) = delete;
 
 public:
-    I2SMasterInput(PIO pio, uint8_t sm, uint8_t out_pin_base, uint8_t in_pin, uint32_t freq_hz, uint8_t frame_size);
+    I2SMasterInput(PIO pio, uint8_t sm, uint8_t bck_pin_base, uint8_t din_pin, uint32_t freq_hz, uint8_t frame_size);
 
     void enable();
     void disable();

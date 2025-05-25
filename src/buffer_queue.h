@@ -1,5 +1,7 @@
 #pragma once
 
+typedef void (*BufferCallback)(volatile uint32_t *buffer, size_t buffer_size);
+
 class BufferQueue
 {
 private:
@@ -9,6 +11,8 @@ private:
     volatile uint8_t current_read_buffer = 0;
 
     volatile uint32_t ready_buffers_mask = 0;
+
+    BufferCallback preReadCallback = nullptr;
 
     BufferQueue(const BufferQueue &) = delete;
 
@@ -33,9 +37,13 @@ public:
 
     BufferQueue(uint8_t buffer_count, size_t buffer_size);
 
+    void clearBuffers();
+
     volatile uint32_t *getWriteBuffer();
 
     const volatile uint32_t *const getReadBuffer();
+
+    void setPreReadCallback(BufferCallback preReadCallback);
 
     ~BufferQueue();
 };

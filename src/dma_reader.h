@@ -1,5 +1,6 @@
 #pragma once
 
+#include "hardware/pio.h"
 #include "buffer_queue.h"
 
 class DMAReader
@@ -8,6 +9,8 @@ private:
     static BufferQueue *buffer_queues[NUM_DMA_CHANNELS];
 
     static void __isr dma_handler();
+
+    DMAReader(const DMAReader &) = delete;
 
 public:
     const PIO pio;

@@ -6,6 +6,7 @@
     nop side 1
 .wrap
 
+
 .program i2s_master_input
 .side_set 2
 
@@ -21,5 +22,24 @@ read_left:
     jmp x-- read_left   side 0b01
 
     in pins, 1          side 0b10
+public entry_point:
+    set x, 30           side 0b11
+
+
+.program i2s_master_output
+.side_set 2
+
+write_right:
+    out pins, 1         side 0b10
+    jmp x-- write_right side 0b11
+
+    out pins, 1         side 0b00
+    set x, 30           side 0b01
+
+write_left:
+    out pins, 1         side 0b00
+    jmp x-- write_left  side 0b01
+
+    out pins, 1         side 0b10
 public entry_point:
     set x, 30           side 0b11

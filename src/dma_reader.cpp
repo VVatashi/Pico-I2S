@@ -1,6 +1,5 @@
 #include "pico/stdlib.h"
 #include "hardware/dma.h"
-#include "hardware/pio.h"
 #include "dma_reader.h"
 
 BufferQueue *DMAReader::buffer_queues[NUM_DMA_CHANNELS] = {nullptr};
@@ -20,6 +19,8 @@ void __isr DMAReader::dma_handler()
             dma_channel_acknowledge_irq0(dma_channel);
 
             volatile uint32_t *buffer = buffer_queue->getWriteBuffer();
+            assert(buffer != nullptr);
+
             dma_channel_set_write_addr(dma_channel, buffer, false);
             dma_channel_set_trans_count(dma_channel, buffer_queue->buffer_size, true);
         }
@@ -33,7 +34,11 @@ DMAReader::DMAReader(PIO pio, uint8_t sm, BufferQueue &buffer_queue) : pio(pio),
     channel_config_set_read_increment(&config, false);
     channel_config_set_write_increment(&config, true);
     channel_config_set_dreq(&config, pio_get_dreq(pio, sm, false));
-    dma_channel_configure(dma_channel, &config, buffer_queue.getWriteBuffer(), &pio->rxf[sm], buffer_queue.buffer_size, false);
+
+    volatile uint32_t *buffer = buffer_queue.getWriteBuffer();
+    assert(buffer != nullptr);
+
+    dma_channel_configure(dma_channel, &config, buffer, &pio->rxf[sm], buffer_queue.buffer_size, false);
 
     buffer_queues[dma_channel] = &buffer_queue;
 
